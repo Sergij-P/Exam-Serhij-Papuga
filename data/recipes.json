@@ -1,0 +1,53 @@
+[
+  {
+    "id": "RX-0001",
+    "kind": "one_time",
+    "status": "active",
+    "drug": "Амоксицилін 500 мг"
+  },
+  {
+    "id": "RX-0002",
+    "kind": "repeat",
+    "status": "active",
+    "drug": "Метформін 850 мг",
+    "refills_left": "2"
+  },
+  {
+    "id": "RX-0003",
+    "kind": "controlled",
+    "status": "active",
+    "drug": "Морфін 10 мг/мл"
+  },
+  {
+    "id": "RX-0004",
+    "kind": "one_time",
+    "status": "dispensed",
+    "drug": "Ібупрофен 200 мг"
+  },
+  {
+    "id": "RX-0005",
+    "kind": "repeat",
+    "status": "active",
+    "drug": "Левотироксин 50 мкг",
+    "refills_left": "6"
+  },
+  {
+    "id": "RX-0006",
+    "kind": "repeat",
+    "status": "cancelled",
+    "drug": "Еналаприл 10 мг",
+    "refills_left": "2"
+  },
+  {
+    "id": "RX-0007",
+    "kind": "controlled",
+    "status": "dispensed",
+    "drug": "Трамадол 50 мг"
+  },
+  {
+    "id": "RX-0008",
+    "kind": "one_time",
+    "status": "active",
+    "drug": "Азитроміцин 500 мг"
+  }
+]

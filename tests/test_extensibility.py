@@ -1,4 +1,3 @@
-"""Розширюваність: новий тип рецепта і новий адаптер без змін у решті коду."""
 import tempfile
 import unittest
 from pathlib import Path
@@ -14,7 +13,6 @@ from tests.fakes import ListRepository
 
 
 def define_course_recipe():
-    """Тип, якого немає в застосунку: курс лікування з власним полем."""
 
     class CourseRecipe(Recipe, kind="course", title="Курсовий"):
         def __init__(self, recipe_id, drug, doses_left=2):
@@ -45,7 +43,6 @@ class TemporaryDirectoryTestCase(unittest.TestCase):
 
 
 class NewRecipeTypeTest(TemporaryDirectoryTestCase):
-    """Сервіс і адаптери не змінюються, коли з'являється новий тип."""
 
     def setUp(self):
         super().setUp()
@@ -94,8 +91,6 @@ class NewRecipeTypeTest(TemporaryDirectoryTestCase):
 
 
 class AdapterSwapTest(TemporaryDirectoryTestCase):
-    """Один і той самий сценарій ядра дає той самий результат на будь-якому адаптері."""
-
     def run_scenario(self, make_repository):
         service = RegistryService(make_repository())
         service.load()

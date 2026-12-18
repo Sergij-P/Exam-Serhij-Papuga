@@ -1,7 +1,3 @@
-"""Тест меж: ядро не імпортує адаптери та бібліотеку інтерфейсу.
-
-Залежності спрямовані всередину: адаптери знають про ядро, ядро про них — ні.
-"""
 import ast
 import os
 import subprocess
@@ -17,7 +13,6 @@ FORBIDDEN = ("prescriptions.adapters", "tkinter")
 
 
 def imported_modules(source: str, package: str) -> set:
-    """Модулі, які імпортує код із пакета ``package`` (відносні імпорти розгорнуто)."""
     modules = set()
     for node in ast.walk(ast.parse(source)):
         if isinstance(node, ast.Import):
@@ -85,8 +80,6 @@ class CoreBoundaryTest(unittest.TestCase):
 
 
 class ImportDetectorTest(unittest.TestCase):
-    """Перевіряє сам детектор: інакше «зелений» тест меж нічого б не доводив."""
-
     def test_forbidden_imports_are_detected(self):
         cases = {
             "from prescriptions.adapters.storage.text_file import TextFileRecipeRepository":

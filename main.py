@@ -1,14 +1,3 @@
-"""Точка входу: збирає застосунок із ядра та адаптерів.
-
-Це єдине місце, яке знає і про ядро, і про конкретні адаптери. Щоб замінити
-сховище, достатньо змінити вибір тут (або аргумент --storage); ядро і вікно
-при цьому не змінюються.
-
-Приклади:
-    python main.py
-    python main.py --storage json
-    python main.py --delay 3        # повільне сховище: вікно не завмирає
-"""
 from __future__ import annotations
 
 import argparse
@@ -37,7 +26,6 @@ def build_repository(
     delay: float = 0.0,
     sleep: Callable[[float], object] = time.sleep,
 ) -> RecipeRepository:
-    """Обрати адаптер сховища; ``delay`` > 0 додає штучну затримку."""
     adapter, default_path = STORAGES[storage]
     repository: RecipeRepository = adapter(path or default_path)
     if delay > 0:

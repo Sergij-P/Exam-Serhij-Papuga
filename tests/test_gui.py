@@ -1,7 +1,3 @@
-"""Вікно реєстру: таблиця рецептів і робота без зависань.
-
-Потребує Tkinter і графічного дисплея; без них тести пропускаються.
-"""
 import gc
 import time
 import unittest
@@ -9,7 +5,7 @@ from unittest import mock
 
 try:
     import tkinter as tk
-except ImportError:  # Python без Tkinter
+except ImportError:
     tk = None
 
 from prescriptions.core.recipes import (
@@ -49,12 +45,9 @@ class RegistryAppTest(unittest.TestCase):
             setattr(self, name, patcher.start())
             self.addCleanup(patcher.stop)
 
-    # --- допоміжне --------------------------------------------------------
-
     def close_window(self):
         self.root.destroy()
         del self.root
-        # Об'єкти Tk мають зникнути в цьому потоці, а не у фоновому потоці іншого тесту.
         gc.collect()
 
     def make_app(self, repository):
@@ -80,7 +73,6 @@ class RegistryAppTest(unittest.TestCase):
             time.sleep(0.002)
 
     def count_event_loop_ticks(self, seconds):
-        """Скільки разів цикл подій встиг виконати таймер за ``seconds``."""
         ticks = []
         timer = [None]
 
@@ -109,7 +101,9 @@ class RegistryAppTest(unittest.TestCase):
     def enabled(self, app, *names):
         return [not app.buttons[name].instate(["disabled"]) for name in names]
 
-    # --- таблиця ----------------------------------------------------------
+
+
+
 
     def test_table_has_id_type_and_status_columns(self):
         app = self.make_app(ListRepository())
@@ -140,8 +134,6 @@ class RegistryAppTest(unittest.TestCase):
             app = self.loaded_app(ListRepository([CourseRecipe("RX-0500", "Азитроміцин 500 мг")]))
 
             self.assertEqual(self.rows(app), [("RX-0500", "Курсовий", "Активний")])
-
-    # --- без зависань -----------------------------------------------------
 
     def test_window_keeps_running_while_recipes_are_loading(self):
         repository = GatedRepository(stored_recipes())
@@ -220,7 +212,6 @@ class RegistryAppTest(unittest.TestCase):
         self.assertEqual(len(self.rows(app)), 3)
         self.assertEqual(self.enabled(app, "load", "save", "add"), [True, True, True])
 
-    # --- дії оператора ----------------------------------------------------
 
     def test_dispense_button_closes_the_selected_recipe(self):
         app = self.loaded_app()

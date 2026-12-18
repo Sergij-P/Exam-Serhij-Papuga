@@ -1,4 +1,3 @@
-"""Тестові реалізації порту сховища."""
 import threading
 from typing import Iterable, List
 
@@ -7,9 +6,8 @@ from prescriptions.core.ports import RecipeRepository
 from prescriptions.core.recipes import Recipe
 
 
-class ListRepository(RecipeRepository):
-    """Тримає записи в пам'яті, як це робив би справжній адаптер."""
 
+class ListRepository(RecipeRepository):
     def __init__(self, recipes: Iterable[Recipe] = ()) -> None:
         self.records = [recipe.to_record() for recipe in recipes]
         self.available = True
@@ -28,8 +26,6 @@ class ListRepository(RecipeRepository):
 
 
 class GatedRepository(ListRepository):
-    """Повільне сховище: операція триває, доки тест не відкриє ворота."""
-
     WAIT_SECONDS = 5
 
     def __init__(self, recipes: Iterable[Recipe] = ()) -> None:
@@ -40,7 +36,7 @@ class GatedRepository(ListRepository):
     def _wait(self) -> None:
         self.started.set()
         if not self.gate.wait(self.WAIT_SECONDS):
-            raise StorageError("тест не відкрив ворота сховища")
+            raise StorageError("тест не відкрив сховище")
 
     def load_all(self) -> List[Recipe]:
         self._wait()

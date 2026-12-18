@@ -1,4 +1,3 @@
-"""Фоновий виконавець: довга робота не займає цикл подій."""
 import threading
 import time
 import unittest
@@ -7,8 +6,6 @@ from prescriptions.adapters.gui.background import BackgroundRunner
 
 
 class FakeEventLoop:
-    """Замість ``widget.after``: заплановане виконується, лише коли тест прокручує цикл."""
-
     def __init__(self):
         self.scheduled = []
 

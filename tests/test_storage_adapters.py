@@ -1,4 +1,3 @@
-"""Адаптери сховища: спільна поведінка порту і формати файлів."""
 import json
 import tempfile
 import unittest
@@ -19,7 +18,6 @@ from tests.fakes import ListRepository
 
 
 def sample_recipes():
-    """Усі типи в різних статусах."""
     repeat = RepeatRecipe("RX-0002", "Метформін 850 мг", refills_left=3)
     repeat.dispense()
     cancelled = ControlledRecipe("RX-0003", "Морфін 10 мг/мл")
@@ -30,7 +28,6 @@ def sample_recipes():
 
 
 class FileRepositoryContract:
-    """Перевірки, які має проходити будь-який файловий адаптер порту."""
 
     file_name = ""
 

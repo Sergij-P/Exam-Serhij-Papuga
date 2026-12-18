@@ -1,4 +1,3 @@
-"""Точка входу: вибір адаптера сховища за аргументами запуску."""
 import contextlib
 import io
 import json

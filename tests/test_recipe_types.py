@@ -1,4 +1,3 @@
-"""Поведінка конкретних типів рецептів і реєстрація типів."""
 import unittest
 from unittest import mock
 

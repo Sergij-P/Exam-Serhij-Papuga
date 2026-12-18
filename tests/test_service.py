@@ -1,4 +1,3 @@
-"""Сценарії ядра: сервіс реєстру поверх порту сховища."""
 import threading
 import unittest
 
@@ -213,7 +212,6 @@ class SaveTest(unittest.TestCase):
 
 
 class SlowStorageTest(unittest.TestCase):
-    """Поки сховище працює, реєстр має лишатися доступним для читання."""
 
     def run_in_thread(self, target):
         errors = []
@@ -221,7 +219,7 @@ class SlowStorageTest(unittest.TestCase):
         def guarded():
             try:
                 target()
-            except BaseException as exc:  # передаємо помилку в основний потік
+            except BaseException as exc:
                 errors.append(exc)
 
         thread = threading.Thread(target=guarded, daemon=True)

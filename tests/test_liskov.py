@@ -1,9 +1,3 @@
-"""Принцип підстановки Liskov: спільний контракт Recipe для кожного типу.
-
-Тести написані лише проти базового Recipe і проганяються для кожного
-зареєстрованого типу. Новий тип потрапляє сюди автоматично: якщо він ламає
-контракт, ці тести впадуть без жодних правок у них.
-"""
 import unittest
 from unittest import mock
 
@@ -14,12 +8,10 @@ DISPENSE_LIMIT = 1000
 
 
 def make(recipe_type) -> Recipe:
-    """Контракт конструктора: будь-який тип створюється з id і препарату."""
     return recipe_type("RX-100", "Тестовий препарат")
 
 
 def dispense_until_closed(recipe: Recipe) -> int:
-    """Клієнтський код, що знає лише про Recipe."""
     count = 0
     while recipe.status is RecipeStatus.ACTIVE:
         if count >= DISPENSE_LIMIT:
@@ -142,7 +134,7 @@ class RecipeContractTest(unittest.TestCase):
                 with self.subTest(recipe_type=recipe_type.__name__, state=prepare.__name__):
                     original = make(recipe_type)
                     prepare(original)
-                    twin = make(recipe_type)  # такий самий рецепт, що не проходив через запис
+                    twin = make(recipe_type)
                     prepare(twin)
                     remaining = dispense_until_closed(twin)
 
@@ -171,18 +163,12 @@ class RecipeContractTest(unittest.TestCase):
 
 
 class ContractCatchesViolationsTest(unittest.TestCase):
-    """Контрактні тести справді ловлять нащадка, що ламає підстановку.
-
-    Кожен тест оголошує тимчасовий тип і проганяє для нього RecipeContractTest.
-    """
-
     def setUp(self):
         patcher = mock.patch.dict(Recipe._registry)
         patcher.start()
         self.addCleanup(patcher.stop)
 
     def broken_checks(self, recipe_type):
-        """Назви контрактних перевірок, які не пройшов ``recipe_type``."""
         suite = unittest.defaultTestLoader.loadTestsFromTestCase(RecipeContractTest)
         result = unittest.TestResult()
         suite.run(result)

@@ -1,10 +1,4 @@
-"""Вікно реєстру рецептів.
 
-Керуючий адаптер: перетворює дії оператора на виклики сервісу ядра і показує
-результат. Правил предметної області тут немає. Звернення до сховища
-(завантаження, збереження) ідуть через ``BackgroundRunner`` і не займають
-цикл подій.
-"""
 from __future__ import annotations
 
 import tkinter as tk
@@ -40,8 +34,6 @@ class RegistryApp(ttk.Frame):
         self._build_table()
         self._build_status_bar()
         self._update_controls()
-
-    # --- побудова вікна ---------------------------------------------------
 
     def _build_toolbar(self) -> None:
         toolbar = ttk.Frame(self)
@@ -94,11 +86,8 @@ class RegistryApp(ttk.Frame):
         self._progress.grid(row=0, column=1, sticky="e")
         self._progress.grid_remove()
 
-    # --- довгі дії: у фоні ------------------------------------------------
-
     @property
     def busy(self) -> bool:
-        """Чи триває завантаження або збереження."""
         return self._runner.busy
 
     def load(self) -> None:
@@ -113,7 +102,6 @@ class RegistryApp(ttk.Frame):
         self._run_in_background("Завантаження рецептів…", self._service.load, self._on_loaded)
 
     def save(self, then: Optional[Callable[[], None]] = None) -> None:
-        """Зберегти реєстр; ``then`` викликається після успішного збереження."""
         if self.busy:
             return
 
@@ -159,7 +147,6 @@ class RegistryApp(ttk.Frame):
         self._progress.stop()
         self._progress.grid_remove()
 
-    # --- швидкі дії: одразу -----------------------------------------------
 
     def ask_new_recipe(self) -> None:
         if self.busy:
@@ -168,7 +155,6 @@ class RegistryApp(ttk.Frame):
         self.wait_window(dialog)
 
     def add_recipe(self, kind: str, recipe_id: str, drug: str) -> Optional[str]:
-        """Додати рецепт. Повертає текст помилки або ``None``, якщо додано."""
         try:
             recipe = self._service.add(kind, recipe_id, drug)
         except RegistryError as exc:
@@ -201,7 +187,6 @@ class RegistryApp(ttk.Frame):
         self._set_status(done_message.format(recipe_id))
 
     def on_close(self) -> None:
-        """Закрити вікно, запропонувавши зберегти зміни."""
         window = self.winfo_toplevel()
         if self.busy:
             self._set_status("Зачекайте, операція ще триває…")
@@ -217,14 +202,12 @@ class RegistryApp(ttk.Frame):
                 return
         window.destroy()
 
-    # --- відображення -----------------------------------------------------
 
     def _selected_id(self) -> Optional[str]:
         selection = self.tree.selection()
         return selection[0] if selection else None
 
     def _refresh(self, select: Optional[str] = None) -> None:
-        """Перемалювати таблицю за поточним станом реєстру."""
         selected = select or self._selected_id()
         self._recipes = {recipe.recipe_id: recipe for recipe in self._service.recipes()}
         self.tree.delete(*self.tree.get_children())
@@ -262,7 +245,6 @@ class RegistryApp(ttk.Frame):
 
 
 class AddRecipeDialog(tk.Toplevel):
-    """Форма нового рецепта. Типи бере зі списку ядра, тож нові типи з'являються самі."""
 
     def __init__(
         self,
@@ -326,7 +308,6 @@ class AddRecipeDialog(tk.Toplevel):
 
 
 def run(service: RegistryService) -> None:
-    """Відкрити вікно реєстру і працювати, доки його не закриють."""
     root = tk.Tk()
     root.geometry("660x420")
     root.minsize(560, 320)
